@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alexander Wagner · Ш41% · w41x</title>
+<meta name="description" content="Alexander Wagner (w41x) – mathematician, musician, developer and entrepreneur in Falkensee near Berlin. Managing director of WALX Tech, founder of falkOSS.">
+<meta name="color-scheme" content="dark light">
+<script>
+  (function () {
+    var t = localStorage.getItem("theme");
+    if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
+    var l = localStorage.getItem("lang") || ((navigator.language || "").toLowerCase().startsWith("de") ? "de" : "en");
+    document.documentElement.lang = l;
+  })();
+</script>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+  :root {
+    --bg: #12171c; --fg: #dde2e6; --muted: #8b949b; --line: #252e36;
+    --accent: #8fb0d0; --accent2: #c29d76; --card: #182028;
+    --wash: rgba(110, 150, 195, 0.18);
+    --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  :root[data-theme="light"] {
+    --bg: #eceef0; --fg: #23282c; --muted: #5c656b; --line: #d3d8dc;
+    --accent: #3d6589; --accent2: #85613f; --card: #f7f8f9;
+    --wash: rgba(95, 135, 180, 0.20); color-scheme: light;
+  }
+  :root[data-theme="dark"] { color-scheme: dark; }
+  @media (prefers-color-scheme: light) {
+    :root:not([data-theme="dark"]) {
+      --bg: #eceef0; --fg: #23282c; --muted: #5c656b; --line: #d3d8dc;
+      --accent: #3d6589; --accent2: #85613f; --card: #f7f8f9;
+      --wash: rgba(95, 135, 180, 0.20);
+    }
+  }
+
+  /* base */
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; color: var(--fg); font: 18px/1.65 var(--sans);
+         background: radial-gradient(1000px 600px at 85% -10%, var(--wash), transparent 70%) no-repeat, var(--bg); }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  main { max-width: 920px; margin: 0 auto; padding: 24px 32px 64px; }
+
+  /* top bar: language + theme */
+  .bar { display: flex; justify-content: flex-end; gap: 10px; margin-bottom: 64px; font: 13px var(--mono); }
+  .switch { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; background: var(--card); }
+  .switch button { font: inherit; color: var(--muted); background: none; border: 0; padding: 5px 13px; cursor: pointer; }
+  .switch button:hover { color: var(--fg); }
+  .switch button[aria-pressed="true"] { color: var(--bg); background: var(--accent); }
+  .switch button:focus-visible { outline: 2px solid var(--accent2); outline-offset: -2px; }
+
+  /* hero */
+  .hero { display: flex; gap: 48px; align-items: center; flex-wrap: wrap-reverse; }
+  .hero > div:not(.persona) { flex: 1; min-width: 280px; }
+  .prompt { font: 15px var(--mono); color: var(--muted); margin: 0 0 14px; }
+  .prompt b { color: var(--accent); font-weight: 500; }
+  .namerow { display: flex; align-items: center; gap: 24px; margin: 0 0 20px; }
+  h1 { font: 600 clamp(48px, 9vw, 80px)/1 var(--mono); letter-spacing: -0.02em; margin: 0; min-height: 1em; white-space: nowrap; }
+  h1 .a { color: var(--accent2); }
+  h1 .flash { color: var(--accent); }
+  h1 .cursor { display: inline-block; width: 0.08em; height: 0.82em; margin-left: 0.06em; vertical-align: -0.04em;
+               background: var(--accent); animation: blink 1.05s steps(1) infinite; }
+  h1.typing .cursor { animation: none; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .level { font: 13px/1.5 var(--mono); color: var(--muted); min-width: 0; transition: opacity 0.25s; }
+  .level .dots { display: block; color: var(--accent2); letter-spacing: 0.25em; font-size: 12px; }
+  .level.fade { opacity: 0; }
+  @media (max-width: 900px) { .namerow { flex-direction: column; align-items: flex-start; gap: 10px; } }
+  .fullname { font: 500 20px var(--mono); color: var(--muted); margin: 0 0 18px; letter-spacing: 0.01em; }
+  .fullname .hl { color: var(--accent); font-weight: 700; }
+  .lead { font-size: 23px; line-height: 1.45; color: var(--fg); margin: 0 0 10px; max-width: 30em; }
+  .where { color: var(--muted); margin: 0; font-size: 17px; }
+  nav.links { display: flex; flex-wrap: wrap; gap: 10px 22px; margin: 32px 0 0; font: 15px var(--mono); }
+
+  /* picture card */
+  .persona { flex: none; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+  .card-flip { width: 168px; height: 224px; padding: 0; border: 0; background: none; cursor: pointer; perspective: 900px;
+               border-radius: 16px; transition: transform 0.25s ease; }
+  .card-flip:hover { transform: translateY(-4px); }
+  .card-flip:focus-visible { outline: 2px solid var(--accent2); outline-offset: 6px; }
+  .card-inner { position: relative; display: block; width: 100%; height: 100%; transform-style: preserve-3d;
+                transition: transform 0.8s cubic-bezier(.3,.1,.2,1); }
+  .card-flip:hover .card-inner { transform: rotateY(-14deg); }
+  .card-flip.revealed .card-inner { transform: rotateY(180deg); }
+  .card-flip.revealed:hover .card-inner { transform: rotateY(166deg); }
+  .face { position: absolute; inset: 0; border-radius: 16px; overflow: hidden; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+          box-shadow: 0 0 0 1px var(--line), 0 12px 32px -12px rgba(0,0,0,.45), 0 0 56px 4px var(--wash); }
+  .face.back { background: var(--card);
+               background-image: repeating-linear-gradient(45deg, var(--wash) 0 2px, transparent 2px 10px); }
+  .face.back::before { content: ""; position: absolute; inset: 9px; border: 1px solid var(--line); border-radius: 10px; }
+  .face.back img { position: absolute; left: 50%; top: 50%; width: 128px; height: 128px; margin: -64px 0 0 -64px; border-radius: 50%;
+                   box-shadow: 0 0 0 6px var(--card), 0 0 0 7px var(--line); }
+  .face.back .corner { position: absolute; font: 600 14px var(--mono); color: var(--accent2); }
+  .face.back .tl { top: 15px; left: 17px; }
+  .face.back .br { bottom: 15px; right: 17px; transform: rotate(180deg); }
+  .face.front { transform: rotateY(180deg); }
+  .face.front img { width: 100%; height: 100%; object-fit: cover; }
+  .reveal-hint { font: 13px var(--mono); color: var(--muted); background: none; border: 0; cursor: pointer; padding: 2px 4px; }
+  .reveal-hint:hover { color: var(--accent); }
+  .reveal-hint::before { content: "↻ "; color: var(--accent); }
+  @media (prefers-reduced-motion: reduce) { .card-inner, .card-flip { transition: none; } h1 .cursor { animation: none; } }
+
+  /* role tabs */
+  .tabs { display: flex; gap: 6px; margin-top: 88px; border-bottom: 1px solid var(--line); font: 16px var(--mono); flex-wrap: wrap; }
+  .tabs button { font: inherit; color: var(--muted); background: none; border: 1px solid transparent; border-bottom: 0;
+                 border-radius: 10px 10px 0 0; padding: 11px 20px; margin-bottom: -1px; cursor: pointer; white-space: nowrap; }
+  .tabs button::before { content: "./"; color: var(--accent2); opacity: 0.7; }
+  .tabs button:hover { color: var(--fg); }
+  .tabs button[aria-selected="true"] { color: var(--fg); background: var(--bg); border-color: var(--line); }
+  .tabs button:focus-visible { outline: 2px solid var(--accent2); outline-offset: -2px; }
+  .panel[hidden] { display: none; }
+
+  /* sections */
+  section { margin-top: 80px; }
+  .panel > section:first-child { margin-top: 48px; }
+  h2 { font: 500 14px var(--mono); text-transform: lowercase; letter-spacing: 0.1em; color: var(--muted);
+       margin: 0 0 24px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+  h2::before { content: "## "; color: var(--accent); }
+
+  /* cards */
+  .cards { display: grid; gap: 20px; grid-template-columns: 1fr; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 26px 30px; }
+  .card.logo { display: grid; grid-template-columns: 56px 1fr; column-gap: 22px; align-items: start; }
+  .card.logo > .mark { grid-row: 1 / span 9; width: 56px; height: 56px; margin-top: 2px; }
+  .card.logo > :not(.mark) { grid-column: 2; min-width: 0; }
+  img.mark { object-fit: contain; }
+  .badge { display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--line);
+           background: radial-gradient(circle at 30% 25%, var(--wash), transparent 70%), var(--bg);
+           font: 700 15px var(--mono); letter-spacing: 0.02em; color: var(--accent); }
+  .badge.long { font-size: 13px; }
+  .badge.sym { font-size: 22px; color: var(--accent2); }
+  .card h3 { margin: 0 0 6px; font: 600 19px/1.35 var(--sans); white-space: nowrap; }
+  @media (max-width: 980px) { .card h3 { white-space: normal; } }
+  .card .tag { font: 13px var(--mono); color: var(--accent2); margin: 0 0 14px; }
+  .card p { margin: 0 0 14px; font-size: 17px; }
+  .card p:last-child { margin-bottom: 0; }
+
+  /* timelines inside cards */
+  .roles { list-style: none; margin: 6px 0 0; padding: 0; font-size: 17px; }
+  .roles li { display: flex; gap: 18px; padding: 9px 0; border-top: 1px dashed var(--line); }
+  .card > .roles:first-child li:first-child { border-top: 0; padding-top: 0; }
+  .roles .when { font: 13px/1.95 var(--mono); color: var(--accent2); min-width: 8em; flex: none; }
+
+  /* lists and chips */
+  ul.plain { list-style: none; padding: 0; margin: 0; }
+  ul.plain li { padding: 14px 0; border-bottom: 1px dashed var(--line); display: grid; grid-template-columns: 15em minmax(0, 1fr);
+                column-gap: 28px; align-items: baseline; }
+  ul.plain li:last-child { border-bottom: 0; }
+  ul.plain .name { font: 16px/1.5 var(--mono); overflow-wrap: anywhere; }
+  ul.plain .desc { color: var(--muted); font-size: 17px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; }
+  .chips span { font: 14px var(--mono); border: 1px solid var(--line); border-radius: 999px; padding: 5px 15px; color: var(--muted); background: var(--card); }
+
+  /* footer */
+  footer { margin-top: 112px; padding-top: 24px; border-top: 1px solid var(--line); font: 13px/1.8 var(--mono); color: var(--muted);
+           display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px 24px; }
+  footer a { color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
+  footer a:hover { color: var(--accent); }
+
+  /* small screens */
+  @media (max-width: 600px) {
+    body { font-size: 17px; }
+    main { padding: 20px 20px 48px; }
+    .bar { margin-bottom: 40px; }
+    .hero { gap: 32px; }
+    .lead { font-size: 20px; }
+    .tabs { margin-top: 64px; font-size: 14px; gap: 2px; flex-wrap: nowrap; }
+    .tabs button { padding: 9px 11px; }
+    .tabs button::before { content: none; }
+    section { margin-top: 64px; }
+    .card { padding: 22px 20px; }
+    .card.logo { display: block; }
+    .card.logo > .mark { display: grid; width: 42px; height: 42px; margin: 0 0 14px; }
+    img.mark { display: block; }
+    .card-flip { width: 138px; height: 184px; }
+    .face.back img { width: 100px; height: 100px; margin: -50px 0 0 -50px; }
+    .badge { font-size: 13px; } .badge.long { font-size: 11px; }
+    .roles .when { min-width: 6.5em; }
+    ul.plain li { grid-template-columns: 1fr; row-gap: 4px; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <div class="bar">
+    <div class="switch" role="group" aria-label="Language / Sprache">
+      <button type="button" data-lang="de" aria-pressed="false">DE</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+    <div class="switch" role="group" aria-label="Theme">
+      <button type="button" data-theme-set="auto" aria-pressed="false" data-en="auto" data-de="auto">auto</button>
+      <button type="button" data-theme-set="light" aria-pressed="false" data-en="light" data-de="hell">light</button>
+      <button type="button" data-theme-set="dark" aria-pressed="false" data-en="dark" data-de="dunkel">dark</button>
+    </div>
+  </div>
+  <header class="hero">
+    <div>
+    <p class="prompt"><b>walx:~$</b> whoami</p>
+    <div class="namerow">
+      <h1 aria-label="Ш41% – w41x – walx – Alex"><span class="word" aria-hidden="true"><span class="a">Ш41%</span></span><span class="cursor" aria-hidden="true"></span></h1>
+      <span class="level" aria-hidden="true"><span class="dots">●●●</span><span class="txt">level 2 · leet, no letters</span></span>
+    </div>
+    <p class="fullname"><span aria-label="Alexander Wagner"><span class="hl">Al</span>e<span class="hl">x</span>ander <span class="hl">Wa</span>gner</span></p>
+    <p class="lead" data-de="Mathematiker, Musiker, Entwickler und Unternehmer.">Mathematician, musician, developer and entrepreneur.</p>
+    <p class="where" data-de="Falkensee (eine kleine Stadt direkt neben Berlin)">Falkensee (a small town right next to Berlin), Germany</p>
+    <nav class="links" aria-label="Profiles">
+      <a href="https://github.com/w41x">github</a>
+      <a href="mailto:_@w41x.io">mail</a>
+      <a href="https://medium.com/@w41x">medium</a>
+      <a href="https://reddit.com/u/w41x">reddit</a>
+      <a href="https://www.buymeacoffee.com/w41x" data-de="spendier mir einen Kaffee">buy me a coffee</a>
+    </nav>
+    </div>
+    <div class="persona">
+      <button type="button" class="card-flip" aria-pressed="false" aria-label="Reveal card" data-de-label="Karte aufdecken">
+        <span class="card-inner">
+          <span class="face back">
+            <span class="corner tl">Ш</span><span class="corner br">Ш</span>
+            <img src="avatar.jpg" alt="Sketch of a bear's head dissolving into shards" data-de-alt="Skizze eines Bärenkopfs, der sich in Splitter auflöst" width="120" height="120">
+          </span>
+          <span class="face front">
+            <img src="photo.jpg" alt="Portrait photo of Alexander Wagner" data-de-alt="Porträtfoto von Alexander Wagner" width="156" height="208">
+          </span>
+        </span>
+      </button>
+      <button type="button" class="reveal-hint" tabindex="-1" data-de="aufdecken">reveal</button>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="Roles" data-de-label="Rollen">
+    <button type="button" role="tab" id="tab-dev" aria-controls="dev" aria-selected="true" data-de="entwickler">developer</button>
+    <button type="button" role="tab" id="tab-music" aria-controls="music" aria-selected="false" tabindex="-1" data-de="musiker">musician</button>
+    <button type="button" role="tab" id="tab-math" aria-controls="math" aria-selected="false" tabindex="-1" data-de="mathematiker">mathematician</button>
+  </nav>
+
+  <div class="panel" id="dev" role="tabpanel" aria-labelledby="tab-dev">
+  <section id="companies">
+    <h2 data-de="firmen">companies</h2>
+    <div class="cards">
+      <article class="card logo">
+        <img class="mark" src="logos/walx.svg" alt="" width="56" height="56">
+        <h3><a href="https://walx.tech">WALX Tech e.K.</a></h3>
+        <p class="tag" data-de="Falkensee · seit Juli 2015 · walx.tech">Falkensee · since July 2015 · walx.tech</p>
+        <p data-de="Seit 2015 führe ich mein eigenes IT-Unternehmen. Darüber entwickle ich Applikationen und betreibe Cloud-Infrastruktur, bisher vor allem für Startups rund um Berlin.">Since 2015 I have been running my own IT company. Through it I develop applications and operate cloud infrastructure, so far mostly for startups around Berlin.</p>
+        <p data-de="Aktuell in Kooperation mit der <a href=&quot;https://scoreready.de&quot;>scoreready GmbH</a>.">Currently cooperating with <a href="https://scoreready.de">scoreready GmbH</a>.</p>
+      </article>
+      <article class="card logo">
+        <img class="mark" src="logos/falkoss.svg" alt="" width="56" height="56">
+        <h3><a href="https://falkoss.org">falkOSS – Falcon Lake Open Source Software gUG (haftungsbeschränkt) i. G.</a></h3>
+        <p class="tag" data-de="Falkensee · Gründung im Q1 2027 · falkoss.org">Falkensee · founding in Q1 2027 · falkoss.org</p>
+        <p data-de="Freie Software aus Falkensee bei Berlin. Offener Code unter offenen Lizenzen, öffentlich entwickelt, alles inklusive, keine Telemetrie. Gemeinnützig, Gründung im Q1 2027.">Free software from Falkensee, next to Berlin. Open code under open licences, developed in public, everything included, no telemetry. A non-profit, being founded in Q1 2027.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="path">
+    <h2 data-de="werdegang">path</h2>
+    <div class="cards">
+      <article class="card">
+        <ul class="roles">
+          <li><span class="when" data-de="mit 9">age 9</span><span data-de="meine erste Website selbst in HTML geschrieben und gehostet">wrote and hosted my first website in HTML</span></li>
+          <li><span class="when" data-de="mit 13">age 13</span><span data-de="ein Warenwirtschaftssystem in Java entwickelt">developed an inventory management system in Java</span></li>
+          <li><span class="when" data-de="mit 15">age 15</span><span data-de="Administrator an meiner Schule – unter anderem ein Zeugnisverwaltungssystem in PHP entwickelt">administrator at my school – among other things, developed a system for managing school reports in PHP</span></li>
+          <li><span class="when" data-de="mit 16">age 16</span><span data-de="angestellt bei der Telecomputer GmbH – vor allem GUI-Tools in Java geschrieben">employed at Telecomputer GmbH – mainly wrote GUI tools in Java</span></li>
+          <li><span class="when" data-de="mit 18">age 18</span><span data-de="selbstständig gemacht – mit der WALX Tech e.K.">started my own business – WALX Tech e.K.</span></li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section id="falkoss">
+    <h2 data-de="in arbeit bei falkOSS">building at falkOSS</h2>
+    <ul class="plain">
+      <li><a class="name" href="https://omaflake.app">omaflake</a><span class="desc" data-de="Saubere, wegwerfbare NixOS- und macOS-VMs auf Apple Silicon, deklariert in Nix.">Clean, disposable NixOS and macOS VMs on Apple silicon, declared in Nix.</span></li>
+      <li><a class="name" href="https://kernoid.org">kernoid</a><span class="desc" data-de="Ein Kern für E-Mail, Identität und Speicher.">One core for email, identity and storage.</span></li>
+      <li><a class="name" href="https://aktujo.org">aktujo</a><span class="desc" data-de="Deine Dokumente, sicher verwahrt – Ende-zu-Ende.">Your documents, kept safe – end to end.</span></li>
+      <li><a class="name" href="https://notenwart.app">notenwart</a><span class="desc" data-de="Eine selbst gehostete Notenbibliothek für Musikschulen.">A self-hosted sheet music library for music schools.</span></li>
+      <li><a class="name" href="https://librotenado.org">librotenado</a><span class="desc" data-de="Ein offenes Protokoll für Buchhaltungsdaten in Europa.">An open protocol for accounting data in Europe.</span></li>
+      <li><a class="name" href="https://spezado.app">spezado</a><span class="desc" data-de="Freie Buchhaltung für alle.">Free accounting for everyone.</span></li>
+      <li><a class="name" href="https://verkodo.org">verkodo</a><span class="desc" data-de="Mathematik und Recht formal statt als Prosa geschrieben, maschinell geprüft.">Mathematics and law written formally, checked by machine.</span></li>
+      <li><a class="name" href="https://birdokulo.org">birdokulo</a><span class="desc" data-de="Freies, selbst gehostetes Geocoding.">Free, self-hosted geocoding.</span></li>
+      <li><a class="name" href="https://labs.falkoss.org">falkOSS labs</a><span class="desc" data-de="Plugins, Tools, Forks und Experimente.">Plugins, tools, forks and experiments.</span></li>
+    </ul>
+  </section>
+
+  <section id="personal">
+    <h2 data-de="eigene repos">personal repos</h2>
+    <ul class="plain">
+      <li><a class="name" href="https://github.com/w41x/omaflake-catalog">omaflake-catalog</a><span class="desc" data-de="Meine eigene Sammlung von omaflake-Rezepten, -Modulen, -Tastenkürzeln und -Themes.">My own collection of omaflake recipes, modules, keybindings and themes.</span></li>
+      <li><a class="name" href="https://github.com/w41x/payload-zitadel-plugin">payload-zitadel-plugin</a><span class="desc" data-de="Authentifizierung über Zitadel IdP für Payload CMS. Archiviert.">Authentication via Zitadel IdP for Payload CMS. Archived.</span></li>
+      <li><a class="name" href="https://github.com/w41x/payload-bidirectional-relationships-plugin">payload-bidirectional-relationships-plugin</a><span class="desc" data-de="Bidirektionale Beziehungen für Payload CMS. Archiviert.">Bidirectional relationships for Payload CMS. Archived.</span></li>
+    </ul>
+  </section>
+
+  <section id="stack">
+    <h2 data-de="lieblingswerkzeuge">tools of choice</h2>
+    <div class="chips">
+      <span>Rust</span><span>TypeScript</span><span>Nix</span><span>Swift</span>
+      <span>Flutter</span><span>Lean 4</span><span>PostgreSQL</span>
+    </div>
+  </section>
+  </div>
+
+  <div class="panel" id="music" role="tabpanel" aria-labelledby="tab-music" hidden>
+  <section>
+    <h2 data-de="instrumente">instruments</h2>
+    <div class="cards">
+      <article class="card">
+        <ul class="roles">
+          <li><span class="when" data-de="25+ Jahre">25+ years</span><span data-de="Klavier">piano</span></li>
+          <li><span class="when" data-de="10+ Jahre">10+ years</span><span data-de="Klarinette">clarinet</span></li>
+          <li><span class="when" data-de="10+ Jahre">10+ years</span><span data-de="klassischer Gesang (Bariton)">classical singing (baritone)</span></li>
+        </ul>
+      </article>
+    </div>
+  </section>
+  <section>
+    <h2 data-de="musik">music</h2>
+    <div class="cards">
+      <article class="card logo">
+        <img class="mark" src="logos/walx.svg" alt="" width="56" height="56">
+        <h3><a href="https://walx.music">WALX Music e.K.</a></h3>
+        <p class="tag" data-de="seit Juli 2021 · walx.music">since July 2021 · walx.music</p>
+        <p data-de="Seit 2021 setze ich darüber Noten, mit Dorico.">Since 2021 I have been doing music notation through it, with Dorico.</p>
+        <p data-de="Unter anderem habe ich Manuskripte des Komponisten Andrej Koroliov in Notensatz übertragen.">Among other things, I typeset manuscripts by the composer Andrej Koroliov.</p>
+      </article>
+      <article class="card logo">
+        <span class="mark badge" aria-hidden="true">MKS</span>
+        <h3><a href="https://mks-havelland.de">Musik- und Kunstschule Havelland</a></h3>
+        <p class="tag">Falkensee · mks-havelland.de</p>
+        <p data-de="Die Musik- und Kunstschule des Landkreises Havelland mit Unterricht in Falkensee, Nauen, Rathenow und weiteren Orten.">The music and art school of the district of Havelland, teaching in Falkensee, Nauen, Rathenow and further locations.</p>
+        <ul class="roles">
+          <li><span class="when" data-de="seit 08/2018">since 08/2018</span><span data-de="Notenwart und Assistent des Jugendblasorchesters Havelland">Sheet music librarian and assistant of the Jugendblasorchester Havelland (youth wind orchestra)</span></li>
+          <li><span class="when" data-de="seit 2019">since 2019</span><span data-de="Korrepetitor des Kammerchors am Gleis 5">Répétiteur of the Kammerchor am Gleis 5 (chamber choir)</span></li>
+        </ul>
+      </article>
+    </div>
+  </section>
+  <section>
+    <h2 data-de="dazu passend">related</h2>
+    <ul class="plain">
+      <li><a class="name" href="https://notenwart.app">notenwart</a><span class="desc" data-de="Eine selbst gehostete Notenbibliothek für Musikschulen – bei falkOSS.">A self-hosted sheet music library for music schools – at falkOSS.</span></li>
+    </ul>
+  </section>
+  </div>
+
+  <div class="panel" id="math" role="tabpanel" aria-labelledby="tab-math" hidden>
+  <section>
+    <h2 data-de="werdegang">education</h2>
+    <div class="cards">
+      <article class="card logo">
+        <span class="mark badge" aria-hidden="true">LMG</span>
+        <h3>Lise-Meitner-Gymnasium</h3>
+        <p class="tag">Falkensee</p>
+        <ul class="roles">
+          <li><span class="when">2015</span><span data-de="Abitur">Abitur (university entrance qualification)</span></li>
+          <li><span class="when">3×</span><span data-de="Preisträger der Landesrunde der Mathematik-Olympiade Land Brandenburg (MOLB)">prize winner in the state round of the Mathematics Olympiad of the State of Brandenburg (MOLB)</span></li>
+        </ul>
+      </article>
+      <article class="card logo">
+        <span class="mark badge" aria-hidden="true">HU</span>
+        <h3><a href="https://www.hu-berlin.de">Humboldt-Universität zu Berlin</a></h3>
+        <p class="tag" data-de="Mathematik · Absolvent">mathematics · graduate</p>
+        <ul class="roles">
+          <li><span class="when">2026</span><span data-de="Bachelor of Science Mathematik">Bachelor of Science in Mathematics</span></li>
+        </ul>
+      </article>
+      <article class="card logo">
+        <span class="mark badge long" aria-hidden="true">MOLB</span>
+        <h3 data-de="Mathematik-Olympiade Land Brandenburg (MOLB)">Mathematics Olympiad of the State of Brandenburg (MOLB)</h3>
+        <ul class="roles">
+          <li><span class="when" data-de="heute">today</span><span data-de="ehrenamtlich als Korrektor dabei">volunteering as a marker</span></li>
+        </ul>
+      </article>
+      <article class="card logo">
+        <span class="mark badge sym" aria-hidden="true">→</span>
+        <h3 data-de="Wie es weitergeht">What's next</h3>
+        <p class="tag" data-de="Ziele">goals</p>
+        <ul class="roles">
+          <li><span class="when" data-de="bis 2030">by 2030</span><span data-de="Master of Science Mathematik">Master of Science in Mathematics</span></li>
+          <li><span class="when" data-de="danach">then</span><span data-de="Promotion mit Fokus auf Lean 4 sowie p-adische Zahlen und Zahlentheorie">PhD focusing on Lean 4, p-adic numbers and number theory</span></li>
+        </ul>
+      </article>
+    </div>
+  </section>
+  <section>
+    <h2 data-de="dazu passend">related</h2>
+    <ul class="plain">
+      <li><a class="name" href="https://ai4math.de">AI4Math Berlin-Brandenburg</a><span class="desc" data-de="Initiative zu künstlicher Intelligenz und Mathematik in Berlin-Brandenburg – bei den Veranstaltungen bin ich ab und zu dabei.">Initiative on artificial intelligence and mathematics in Berlin-Brandenburg – I join their events now and then.</span></li>
+      <li><a class="name" href="https://lean-lang.org">Lean 4</a><span class="desc" data-de="Beweisassistent und funktionale Programmiersprache – mein Werkzeug für formale Mathematik.">Proof assistant and functional programming language – my tool for formal mathematics.</span></li>
+      <li><a class="name" href="https://verkodo.org">verkodo</a><span class="desc" data-de="Mathematik und Recht formal statt als Prosa geschrieben, maschinell geprüft – bei falkOSS.">Mathematics and law written formally, checked by machine – at falkOSS.</span></li>
+    </ul>
+  </section>
+  </div>
+
+  <footer>
+    <span>© 2026 walx · <a href="impressum.html" data-de="Impressum">imprint</a> · <a href="datenschutz.html" data-de="Datenschutz">privacy</a></span>
+    <span data-de="keine Cookies · keine Tracker · nichts von anderswo geladen">no cookies · no trackers · nothing loaded from elsewhere</span>
+  </footer>
+</main>
+<script>
+  (function () {
+    var root = document.documentElement;
+    var meta = {
+      en: { title: "Alexander Wagner · Ш41% · w41x", desc: "Alexander Wagner (w41x) – mathematician, musician, developer and entrepreneur in Falkensee near Berlin. Managing director of WALX Tech, founder of falkOSS." },
+      de: { title: "Alexander Wagner · Ш41% · w41x", desc: "Alexander Wagner (w41x) – Mathematiker, Musiker, Entwickler und Unternehmer in Falkensee bei Berlin. Geschäftsführer der WALX Tech, Gründer von falkOSS." }
+    };
+    document.querySelectorAll("[data-de]").forEach(function (el) {
+      if (!el.hasAttribute("data-en")) el.setAttribute("data-en", el.innerHTML);
+    });
+    document.querySelectorAll("[data-de-alt]").forEach(function (el) { el.setAttribute("data-en-alt", el.alt); });
+    document.querySelectorAll("[data-de-label]").forEach(function (el) { el.setAttribute("data-en-label", el.getAttribute("aria-label")); });
+
+    function setLang(l) {
+      root.lang = l;
+      document.querySelectorAll("[data-de]").forEach(function (el) { el.innerHTML = el.getAttribute("data-" + l); });
+      document.querySelectorAll("[data-de-alt]").forEach(function (el) { el.alt = el.getAttribute("data-" + l + "-alt"); });
+      document.querySelectorAll("[data-de-label]").forEach(function (el) { el.setAttribute("aria-label", el.getAttribute("data-" + l + "-label")); });
+      document.querySelectorAll("[data-lang]").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.lang === l); });
+      document.title = meta[l].title;
+      document.querySelector('meta[name="description"]').content = meta[l].desc;
+    }
+    function setTheme(t) {
+      if (t === "auto") delete root.dataset.theme; else root.dataset.theme = t;
+      document.querySelectorAll("[data-theme-set]").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.themeSet === t); });
+    }
+
+    document.querySelectorAll("[data-lang]").forEach(function (b) {
+      b.addEventListener("click", function () { localStorage.setItem("lang", b.dataset.lang); setLang(b.dataset.lang); });
+    });
+    document.querySelectorAll("[data-theme-set]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var t = b.dataset.themeSet;
+        if (t === "auto") localStorage.removeItem("theme"); else localStorage.setItem("theme", t);
+        setTheme(t);
+      });
+    });
+
+    setLang(root.lang === "de" ? "de" : "en");
+
+    // name animation: walks the obfuscation levels up and down,
+    // swapping only the characters that change between two levels
+    var h1 = document.querySelector("h1"), word = h1.querySelector(".word");
+    var levelEl = document.querySelector(".level"), dotsEl = levelEl.querySelector(".dots"), txtEl = levelEl.querySelector(".txt");
+    var levels = [
+      { w: "Alex", dots: "○○○", en: "plain name",                   de: "Klarname" },
+      { w: "walx", dots: "●○○", en: "level 0 · Wa + Al + x",         de: "Stufe 0 · Wa + Al + x" },
+      { w: "w41x", dots: "●●○", en: "level 1 · leet, alphanumeric",  de: "Stufe 1 · Leet, alphanumerisch" },
+      { w: "Ш41%", dots: "●●●", en: "level 2 · leet, no letters",    de: "Stufe 2 · Leet, keine Buchstaben" }
+    ];
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+    var glyphs = "#%&$*+=<>/\\|?!01Ш4ЖΣ";
+    var wait = function (ms) { return new Promise(function (res) { setTimeout(res, ms); }); };
+    var cur = 3;
+    function esc(c) { return c === "<" ? "&lt;" : c === ">" ? "&gt;" : c === "&" ? "&amp;" : c; }
+    function render(chars, flashAt) {
+      word.innerHTML = chars.map(function (c, i) {
+        var cls = i === flashAt ? "flash" : (/[A-Za-z]/.test(c) ? "" : "a");
+        return cls ? '<span class="' + cls + '">' + esc(c) + "</span>" : esc(c);
+      }).join("");
+    }
+    function showLevel(i) {
+      dotsEl.textContent = levels[i].dots;
+      txtEl.textContent = levels[i][root.lang === "de" ? "de" : "en"];
+    }
+    document.querySelectorAll("[data-lang]").forEach(function (b) { b.addEventListener("click", function () { showLevel(cur); }); });
+    async function morph(from, to) {
+      var a = levels[from].w.split(""), b = levels[to].w.split("");
+      levelEl.classList.add("fade");
+      h1.classList.add("typing");
+      for (var i = 0; i < a.length; i++) {
+        if (a[i] === b[i]) continue;
+        for (var k = 0; k < 4; k++) { a[i] = glyphs[Math.floor(Math.random() * glyphs.length)]; render(a, i); await wait(55); }
+        a[i] = b[i]; render(a, i); await wait(140);
+      }
+      render(a, -1);
+      h1.classList.remove("typing");
+      showLevel(to);
+      levelEl.classList.remove("fade");
+    }
+    async function loop() {
+      var dir = -1;
+      render(levels[cur].w.split(""), -1); showLevel(cur);
+      while (true) {
+        await wait(cur === 3 ? 3200 : 2200);
+        if (reduce.matches) continue;
+        if (cur + dir < 0 || cur + dir > 3) dir = -dir;
+        var next = cur + dir;
+        await morph(cur, next);
+        cur = next;
+      }
+    }
+    loop();
+
+    // role tabs (developer / musician / mathematician), linkable via #dev, #music, #math
+    var tabs = [].slice.call(document.querySelectorAll('[role="tab"]'));
+    function selectTab(id, push) {
+      tabs.forEach(function (t) {
+        var on = t.getAttribute("aria-controls") === id;
+        t.setAttribute("aria-selected", on);
+        t.tabIndex = on ? 0 : -1;
+        document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+      });
+      if (push) history.replaceState(null, "", id === "dev" ? location.pathname + location.search : "#" + id);
+    }
+    tabs.forEach(function (t, i) {
+      t.addEventListener("click", function () { selectTab(t.getAttribute("aria-controls"), true); });
+      t.addEventListener("keydown", function (e) {
+        var d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+        if (!d) return;
+        var n = tabs[(i + d + tabs.length) % tabs.length];
+        n.focus(); n.click();
+      });
+    });
+    function fromHash() {
+      var h = location.hash.slice(1);
+      selectTab(["music", "math"].indexOf(h) >= 0 ? h : "dev", false);
+    }
+    window.addEventListener("hashchange", fromHash);
+    fromHash();
+
+    // picture card: click to reveal the photo, like turning over a card
+    var card = document.querySelector(".card-flip"), hint = document.querySelector(".reveal-hint");
+    var hintText = { en: ["reveal", "cover"], de: ["aufdecken", "zudecken"] };
+    var labelText = { en: ["Reveal card", "Cover card"], de: ["Karte aufdecken", "Karte zudecken"] };
+    function syncCard() {
+      var on = card.classList.contains("revealed"), l = root.lang === "de" ? "de" : "en";
+      card.setAttribute("aria-pressed", on);
+      card.setAttribute("aria-label", labelText[l][on ? 1 : 0]);
+      hint.textContent = hintText[l][on ? 1 : 0];
+    }
+    function toggleCard() { card.classList.toggle("revealed"); syncCard(); }
+    card.addEventListener("click", toggleCard);
+    hint.addEventListener("click", toggleCard);
+    document.querySelectorAll("[data-lang]").forEach(function (b) { b.addEventListener("click", syncCard); });
+    syncCard();
+    setTheme(root.dataset.theme || "auto");
+  })();
+</script>
+</body>
+</html>

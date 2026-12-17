@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Impressum · w41x</title>
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="dark light">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script>
+  (function () {
+    var t = localStorage.getItem("theme");
+    if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
+  })();
+</script>
+<style>
+  :root {
+    --bg: #12171c; --fg: #dde2e6; --muted: #8b949b; --line: #252e36;
+    --accent: #8fb0d0; --accent2: #c29d76;
+    --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  :root[data-theme="light"] { --bg: #eceef0; --fg: #23282c; --muted: #646d73; --line: #d3d8dc; --accent: #3d6589; --accent2: #85613f; color-scheme: light; }
+  :root[data-theme="dark"] { color-scheme: dark; }
+  @media (prefers-color-scheme: light) {
+    :root:not([data-theme="dark"]) { --bg: #eceef0; --fg: #23282c; --muted: #646d73; --line: #d3d8dc; --accent: #3d6589; --accent2: #85613f; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.65 var(--sans); }
+  main { max-width: 720px; margin: 0 auto; padding: 48px 24px 64px; }
+  a { color: var(--accent); }
+  .back { font: 14px var(--mono); text-decoration: none; }
+  .back::before { content: "← "; }
+  h1 { font: 600 32px var(--mono); margin: 28px 0 8px; }
+  .stand { font: 13px var(--mono); color: var(--muted); margin: 0 0 32px; }
+  h2 { font: 600 17px var(--sans); margin: 32px 0 8px; }
+  h2 span { font: 13px var(--mono); color: var(--accent2); margin-right: 8px; }
+  p, li { color: var(--fg); }
+  ul { padding-left: 20px; }
+  code { font: 14px var(--mono); }
+  .en { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--line); color: var(--muted); font-size: 15px; }
+  .en p { color: var(--muted); }
+  dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 20px; margin: 0; }
+  dt { font: 13px/1.9 var(--mono); color: var(--muted); }
+  dd { margin: 0; }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="./">w41x.io</a>
+  <h1>Impressum</h1>
+  <p class="stand">Angaben gemäß § 5 DDG</p>
+
+  <h2><span>1</span>Anbieter</h2>
+  <p>Alexander Wagner<br>
+  Seegefelder Straße 41<br>
+  14612 Falkensee<br>
+  Deutschland</p>
+
+  <h2><span>2</span>Kontakt</h2>
+  <dl>
+    <dt>E-Mail</dt><dd><a href="mailto:_@w41x.io">_@w41x.io</a></dd>
+    <dt>Telefon</dt><dd><a href="tel:+493322214623">+49 3322 214623</a></dd>
+  </dl>
+
+  <h2><span>3</span>Unternehmen</h2>
+  <p>Ich betreibe als Inhaber die folgenden Einzelunternehmen:</p>
+  <dl>
+    <dt>WALX Tech e.K.</dt><dd>Handelsregister: Amtsgericht Potsdam, HRA 6958 P</dd>
+    <dt>WALX Music e.K.</dt><dd>Handelsregister: Amtsgericht Potsdam, HRA 7807 P</dd>
+  </dl>
+  <p>Umsatzsteuer-Identifikationsnummer gemäß § 27a UStG: DE 302 444 792</p>
+
+  <h2><span>4</span>Verbraucherstreitbeilegung</h2>
+  <p>Ich bin nicht bereit und nicht verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
+
+  <p style="margin-top:40px"><a href="datenschutz.html">Datenschutz</a></p>
+
+  <div class="en" lang="en">
+    <p><strong>Legal notice (English):</strong> This website is operated by Alexander Wagner, Seegefelder Straße 41, 14612 Falkensee, Germany. Contact: <a href="mailto:_@w41x.io">_@w41x.io</a>.</p>
+  </div>
+</main>
+</body>
+</html>

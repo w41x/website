@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Datenschutz · w41x</title>
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="dark light">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script>
+  (function () {
+    var t = localStorage.getItem("theme");
+    if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
+  })();
+</script>
+<style>
+  :root {
+    --bg: #12171c; --fg: #dde2e6; --muted: #8b949b; --line: #252e36;
+    --accent: #8fb0d0; --accent2: #c29d76;
+    --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  :root[data-theme="light"] { --bg: #eceef0; --fg: #23282c; --muted: #646d73; --line: #d3d8dc; --accent: #3d6589; --accent2: #85613f; color-scheme: light; }
+  :root[data-theme="dark"] { color-scheme: dark; }
+  @media (prefers-color-scheme: light) {
+    :root:not([data-theme="dark"]) { --bg: #eceef0; --fg: #23282c; --muted: #646d73; --line: #d3d8dc; --accent: #3d6589; --accent2: #85613f; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.65 var(--sans); }
+  main { max-width: 720px; margin: 0 auto; padding: 48px 24px 64px; }
+  a { color: var(--accent); }
+  .back { font: 14px var(--mono); text-decoration: none; }
+  .back::before { content: "← "; }
+  h1 { font: 600 32px var(--mono); margin: 28px 0 8px; }
+  .stand { font: 13px var(--mono); color: var(--muted); margin: 0 0 32px; }
+  h2 { font: 600 17px var(--sans); margin: 32px 0 8px; }
+  h2 span { font: 13px var(--mono); color: var(--accent2); margin-right: 8px; }
+  p, li { color: var(--fg); }
+  ul { padding-left: 20px; }
+  code { font: 14px var(--mono); }
+  .en { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--line); color: var(--muted); font-size: 15px; }
+  .en p { color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="./">w41x.io</a>
+  <h1>Datenschutz</h1>
+  <p class="stand">Stand: Dezember 2026</p>
+
+  <h2><span>1</span>Verantwortlicher</h2>
+  <p>Alexander Wagner<br>
+  E-Mail: <a href="mailto:_@w41x.io">_@w41x.io</a><br>
+  Anschrift: siehe <a href="impressum.html">Impressum</a></p>
+
+  <h2><span>2</span>Hosting über GitHub Pages</h2>
+  <p>Diese Website wird über GitHub Pages bereitgestellt, einen Dienst der GitHub, Inc., 88 Colin P. Kelly Jr. St., San Francisco, CA 94107, USA.
+  Beim Aufruf der Seite protokolliert und speichert GitHub nach eigenen Angaben die IP-Adresse der Besucher zu Sicherheitszwecken.
+  Darauf, wie lange GitHub diese Daten aufbewahrt, habe ich keinen Einfluss.</p>
+  <p>Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Mein berechtigtes Interesse liegt in einer sicheren und zuverlässigen Bereitstellung der Website.</p>
+  <p>Dabei können Daten in die USA übermittelt werden. GitHub gibt an, unter dem EU-U.S. Data Privacy Framework zertifiziert zu sein, für das ein Angemessenheitsbeschluss der EU-Kommission besteht (Art. 45 DSGVO).
+  Weitere Informationen: <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">Datenschutzerklärung von GitHub</a>.</p>
+
+  <h2><span>3</span>Keine Cookies, kein Tracking, keine fremden Inhalte</h2>
+  <p>Diese Website setzt keine Cookies, verwendet keine Analyse- oder Tracking-Werkzeuge und lädt keine Inhalte von anderen Servern (keine Schriftarten, Skripte, Videos oder Karten Dritter).</p>
+
+  <h2><span>4</span>Gespeicherte Einstellungen im Browser</h2>
+  <p>Wenn du die Sprache oder das Design umstellst, merkt sich dein Browser diese Auswahl im lokalen Speicher (<code>localStorage</code>, Einträge <code>lang</code> und <code>theme</code>).
+  Diese Werte bleiben auf deinem Gerät und werden nicht an mich oder Dritte übertragen. Du kannst sie jederzeit über die Einstellungen deines Browsers löschen.</p>
+  <p>Rechtsgrundlage ist § 25 Abs. 2 Nr. 2 TDDDG, da die Speicherung nur erfolgt, um die von dir ausdrücklich gewünschte Einstellung bereitzustellen.</p>
+
+  <h2><span>5</span>Kontakt per E-Mail</h2>
+  <p>Wenn du mir eine E-Mail schreibst, verarbeite ich deine Angaben, um deine Anfrage zu beantworten (Art. 6 Abs. 1 lit. f DSGVO).
+  Ich lösche sie, sobald sie dafür nicht mehr gebraucht werden und keine gesetzlichen Aufbewahrungspflichten entgegenstehen.</p>
+
+  <h2><span>6</span>Deine Rechte</h2>
+  <p>Du hast das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20) und Widerspruch gegen Verarbeitungen auf Grundlage berechtigter Interessen (Art. 21).
+  Außerdem kannst du dich bei einer Datenschutz-Aufsichtsbehörde beschweren (Art. 77 DSGVO).
+  Für Anfragen genügt eine E-Mail an <a href="mailto:_@w41x.io">_@w41x.io</a>.</p>
+
+  <div class="en" lang="en">
+    <p><strong>In short (English):</strong> This site is hosted on GitHub Pages; GitHub logs visitors' IP addresses for security purposes. The site sets no cookies, uses no tracking and loads nothing from other servers. Your language and theme choice is kept only in your browser's local storage. Questions or requests regarding your data: <a href="mailto:_@w41x.io">_@w41x.io</a>.</p>
+  </div>
+</main>
+</body>
+</html>
