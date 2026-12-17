@@ -21,7 +21,9 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v5
+      # actions/checkout cannot fetch SHA-256 repositories yet, so clone directly
+      - name: Checkout
+        run: git clone --depth 1 --branch "$GITHUB_REF_NAME" "https://github.com/$GITHUB_REPOSITORY.git" .
 
       # publish only the site itself, not README, .gitignore or workflow files
       - name: Collect site files
